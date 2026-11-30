@@ -57,7 +57,7 @@ Check out the [introduction page](https://merci-chao.github.io/userChrome.js/mul
 	<summary>🚀 Quick Guide (TL;DR, no BS)</summary>
 	<ol>
 		<li>
-			<p>Remove the following:</p>
+			<p>Remove the following (ignore if you're not using them):</p>
 			<ul>
 				<li><code>userChrome.css</code> (likely conflicts)</li>
 				<li>
@@ -79,7 +79,7 @@ Check out the [introduction page](https://merci-chao.github.io/userChrome.js/mul
 		<li>
 			<p>Install <code>userChrome.js</code> (skip if already installed);</p>
 			<details>
-				<summary>Installation Steps</summary>
+				<summary>How to Install</summary>
 				<ol>
 					<li>
 						<p>Download and run the installer with Firefox running:</p>
@@ -99,6 +99,15 @@ Check out the [introduction page](https://merci-chao.github.io/userChrome.js/mul
 		</li>
 		<li>
 			<p>Right-click and save the <a href="https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/MultiTabRows@Merci.chao.uc.js">script file</a> into the <code>chrome</code> folder;</p>
+			<details>
+				<summary>Where is <code>chrome</code></summary>
+				<p></p>
+				<ol>
+					<li><p>Type <code>about:support</code> in the address bar and press <code>Enter</code>;</li>
+					<li><p>Under <em>Profile Folder</em>, click <em>Open Folder</em> to access it;</li>
+					<li><p>Create a folder called <em>chrome</em>.</p></li>
+				</ol>
+			</details>
 		</li>
 		<li>
 			<p>Restart Firefox and you're done!</p>
