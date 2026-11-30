@@ -596,6 +596,10 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 ## 変更履歴
 📥 [最新版をダウンロード](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/MultiTabRows@Merci.chao.uc.js)（右クリックして保存）
 
+[**バージョン 4.15.3**](https://github.com/Merci-chao/userChrome.js/raw/a6d64306da54dede627b9167c214bb183b83ce5d/MultiTabRows@Merci.chao.uc.js)
+- 最初または最後の表示段にあるスプリットビューをドラッグした際、スクロール位置が不正になる場合がある問題を修正。
+- Firefox 163 に対応。
+
 [**バージョン 4.15.3**](https://github.com/Merci-chao/userChrome.js/raw/bb1605bb0e1efe91981a193123148e8fbcf047ff/MultiTabRows@Merci.chao.uc.js)
 - `dragToGroupHighlight` を追加：グループ化される際にドラッグ中のタブを強調表示。Nova が適用されている場合に利用可能。
 - Firefox 162 に対応。
