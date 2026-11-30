@@ -3,7 +3,7 @@
 // @name           Multi Tab Rows (MultiTabRows@Merci.chao.uc.js)
 // @description    Make Firefox support multiple rows of tabs.
 // @author         Merci chao
-// @version        4.15.3
+// @version        4.15.4
 // @compatibility  Firefox 115, 153, 160-162
 // @homepageURL    https://github.com/Merci-chao/userChrome.js#multi-tab-rows
 // @changelogURL   https://github.com/Merci-chao/userChrome.js#changelog
@@ -1825,7 +1825,7 @@ ${prefs.tabsAtBottom/*dlpButtonOnNavBar*/ ? /*css*/`
 ` : ``}
 
 ${prefs.controlButtonsAutoHide ? /*css*/`
-	${context = prefs.controlButtonsAutoHide < 2 ? ":root:not([sizemode=normal])" : ""}
+	${context = (prefs.controlButtonsAutoHide < 2 ? ":root:not([sizemode=normal])" : "") + " #navigator-toolbox"}
 		${__ = ".titlebar-buttonbox-container"}
 	{
 		--trigger-height:
@@ -1902,16 +1902,16 @@ ${prefs.controlButtonsAutoHide ? /*css*/`
 	}
 
 	${prefs.controlButtonsAutoHideOnTriggerExit ? /*css*/`
-		:root:not([sizemode=normal]) .titlebar-button {
+		:root:not([sizemode=normal]) #navigator-toolbox .titlebar-button {
 			pointer-events: none;
-		}
 
-		:root:not([sizemode=normal]) .titlebar-button::after {
-			content: "";
-			height: var(--trigger-height);
-			inset: 0 0;
-			position: absolute;
-			pointer-events: auto;
+			&::after {
+				content: "";
+				height: var(--trigger-height);
+				inset: 0 0;
+				position: absolute;
+				pointer-events: auto;
+			}
 		}
 	` : ``}
 
@@ -2008,7 +2008,7 @@ ${gtkCtrBtnsReversedMQ.matches ? /*css*/`
 }
 
 ${prefs.compactControlButtons || WIN7 || WIN8 ? /*css*/`
-	.titlebar-buttonbox-container {
+	#navigator-toolbox .titlebar-buttonbox-container {
 		align-self: start !important;
 		height: auto !important;
 	}
@@ -6698,7 +6698,11 @@ let GET_DRAG_TARGET;
 			).replace(
 				/*js*/`crossAxisPos > crossAxisStart && crossAxisPos < crossAxisEnd`,
 				NEW_DETACH_CONDITION,
-			).replace(/export class/g, "class");
+			).replace(/export class/g, "class")
+			.replace(
+				/(?<=this\._dropAnimationFrame = )(?=requestAnimationFrame)/,
+				"0 && ",
+			);
 
 		let output = {};
 		evalInSandbox(
