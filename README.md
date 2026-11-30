@@ -566,6 +566,10 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 ## Changelog
 📥 [Download the Latest Version](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/MultiTabRows@Merci.chao.uc.js) (right-click and save as)
 
+[**Version 4.15.4**](https://github.com/Merci-chao/userChrome.js/raw/a6d64306da54dede627b9167c214bb183b83ce5d/MultiTabRows@Merci.chao.uc.js)
+- Fixed an issue where dragging split views on the first or last visible row might cause an incorrect scroll position.
+- Updated for Firefox 163.
+
 [**Version 4.15.3**](https://github.com/Merci-chao/userChrome.js/raw/bb1605bb0e1efe91981a193123148e8fbcf047ff/MultiTabRows@Merci.chao.uc.js)
 - Added `dragToGroupHighlight`: Highlights the dragged tabs when they are going to be grouped. Available when Nova is applied.
 - Updated for Firefox 162.
