@@ -56,7 +56,7 @@ Firefox に多段タブ表示をサポートさせる。
 	<summary>🚀 爆速ガイド（今北産業向け・3 行じゃないけど）</summary>
 	<ol>
 		<li>
-			<p>以下を取り除く：</p>
+			<p>以下を取り除く（心当たりがなければ無視）：</p>
 			<ul>
 				<li><code>userChrome.css</code>（競合の可能性高）</li>
 				<li>
@@ -76,9 +76,9 @@ Firefox に多段タブ表示をサポートさせる。
 			</ul>
 		</li>
 		<li>
-			<p>userChrome.js をインストール（導入済みの場合はスキップ）；</p>
+			<p>userChrome.js を導入（導入済みならスキップ）；</p>
 			<details>
-				<summary>インストール手順</summary>
+				<summary>導入方法</summary>
 				<ol>
 					<li>
 						<p>インストーラーをダウンロードし、Firefox を起動したまま実行：</p>
@@ -97,7 +97,16 @@ Firefox に多段タブ表示をサポートさせる。
 			</details>
 		</li>
 		<li>
-			<p><a href="https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/MultiTabRows@Merci.chao.uc.js">スクリプト</a>を右クリックして保存し、<code>chrome</code> に入れる；</p>
+			<p><a href="https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/MultiTabRows@Merci.chao.uc.js">スクリプト</a>を右クリックして保存し、<code>chrome</code> フォルダーに入れる；</p>
+			<details>
+				<summary><code>chrome</code> の場所</summary>
+				<p></p>
+				<ol>
+					<li><p>アドレスバーに <code>about:support</code> と入力して <code>Enter</code> キーを押す；</li>
+					<li><p>「プロファイルフォルダー」のところで「フォルダーを開く」をクリック；</p></li>
+					<li><p><code>chrome</code> フォルダーを作成。</p></li>
+				</ol>
+			</details>
 		</li>
 		<li>
 			<p>Firefox を再起動して完了！</p>
