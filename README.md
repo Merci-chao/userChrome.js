@@ -16,7 +16,7 @@ Make Firefox support multiple rows of tabs.
 Check out the [introduction page](https://merci-chao.github.io/userChrome.js/multitabrows/en/) to explore the highlights with screenshots and detailed descriptions.
 
 ## Compatibility
-- Firefox 160 - 162, ESR (115, 153)
+- Firefox 161 - 163, ESR (115, 153)
 
 - Windows, macOS, Ubuntu
 
@@ -566,7 +566,7 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 ## Changelog
 📥 [Download the Latest Version](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/MultiTabRows@Merci.chao.uc.js) (right-click and save as)
 
-[**Version 4.15.4**](https://github.com/Merci-chao/userChrome.js/raw/a6d64306da54dede627b9167c214bb183b83ce5d/MultiTabRows@Merci.chao.uc.js)
+[**Version 4.15.4**](https://github.com/Merci-chao/userChrome.js/raw/0f082d41b3d51a0f4d46f2110a7e7a95367e1173/MultiTabRows@Merci.chao.uc.js)
 - Fixed an issue where dragging split views on the first or last visible row might cause an incorrect scroll position.
 - Updated for Firefox 163.
 
