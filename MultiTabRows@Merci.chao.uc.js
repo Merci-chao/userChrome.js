@@ -4,7 +4,7 @@
 // @description    Make Firefox support multiple rows of tabs.
 // @author         Merci chao
 // @version        4.15.4
-// @compatibility  Firefox 115, 153, 160-162
+// @compatibility  Firefox 115, 153, 161-163
 // @homepageURL    https://github.com/Merci-chao/userChrome.js#multi-tab-rows
 // @changelogURL   https://github.com/Merci-chao/userChrome.js#changelog
 // @supportURL     https://github.com/Merci-chao/userChrome.js/discussions/new/choose
