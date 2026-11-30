@@ -15,7 +15,7 @@ Firefox に多段タブ表示をサポートさせる。
 注目ポイントは、スクリーンショットや詳しい説明とともに[紹介ページ](https://merci-chao.github.io/userChrome.js/multitabrows/ja)にまとめていますので、ぜひご覧ください。
 
 ## 互換性
-- Firefox 160〜162、ESR（115、153）
+- Firefox 161〜163、ESR（115、153）
 
 - Windows、macOS、Ubuntu
 
@@ -596,7 +596,7 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 ## 変更履歴
 📥 [最新版をダウンロード](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/MultiTabRows@Merci.chao.uc.js)（右クリックして保存）
 
-[**バージョン 4.15.4**](https://github.com/Merci-chao/userChrome.js/raw/a6d64306da54dede627b9167c214bb183b83ce5d/MultiTabRows@Merci.chao.uc.js)
+[**バージョン 4.15.4**](https://github.com/Merci-chao/userChrome.js/raw/0f082d41b3d51a0f4d46f2110a7e7a95367e1173/MultiTabRows@Merci.chao.uc.js)
 - 最初または最後の表示段にある分割ビューをドラッグした際、スクロール位置が不正になる場合がある問題を修正。
 - Firefox 163 に対応。
 
