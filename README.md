@@ -57,7 +57,7 @@ Check out the [introduction page](https://merci-chao.github.io/userChrome.js/mul
 	<summary>🚀 Quick Guide (TL;DR, no BS)</summary>
 	<ol>
 		<li>
-			<p>Remove the following (ignore if you're not using them):</p>
+			<p>Remove the following (ignore if unfamiliar):</p>
 			<ul>
 				<li><code>userChrome.css</code> (likely conflicts)</li>
 				<li>
