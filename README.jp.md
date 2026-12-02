@@ -104,7 +104,7 @@ Firefox に多段タブ表示をサポートさせる。
 				<ol>
 					<li><p>アドレスバーに <code>about:support</code> と入力して <code>Enter</code> キーを押す；</li>
 					<li><p>「プロファイルフォルダー」のところで「フォルダーを開く」をクリック；</p></li>
-					<li><p>開いたフォルダーに <code>chrome</code> フォルダーを作成。</p></li>
+					<li><p>開いたフォルダー内に <code>chrome</code> フォルダーを作成。</p></li>
 				</ol>
 			</details>
 		</li>
