@@ -105,7 +105,7 @@ Check out the [introduction page](https://merci-chao.github.io/userChrome.js/mul
 				<ol>
 					<li><p>Type <code>about:support</code> in the address bar and press <code>Enter</code>;</li>
 					<li><p>Under <em>Profile Folder</em>, click <em>Open Folder</em> to access it;</li>
-					<li><p>Create a folder called <em>chrome</em>.</p></li>
+					<li><p>Create a folder named <em>chrome</em> in the opened folder.</p></li>
 				</ol>
 			</details>
 		</li>
