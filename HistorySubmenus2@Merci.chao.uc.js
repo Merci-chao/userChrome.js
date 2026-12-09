@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name           History Submenus II
 // @description    Add sub-menus to History Menu for previous days' history.
-// @version        2026-05-06
+// @version        2026-12-09
 // @author         Merci chao
 // @homepageURL    https://github.com/Merci-chao/userChrome.js#history-submenus-ii
 // @changelogURL   https://github.com/Merci-chao/userChrome.js#changelog-1
@@ -104,7 +104,7 @@ setTimeout(() => { try {
 					error: `${SCRIPT_NAME} バージョン ${remote} の更新処理に失敗しました。ファイルが読み取り専用でないこと、または他のプログラムによってロックされていないことを確認してください：`,
 				},
 			};
-			l10n = Object.assign(l10n.en, l10n[Services.locale.appLocaleAsLangTag.split("-")[0]]);
+			l10n = Object.assign(l10n.en, l10n[(Services.locale.appLocale || Services.locale.appLocaleAsLangTag)?.split("-")[0]]);
 
 			if (auto > 1)
 				install();
@@ -136,8 +136,17 @@ setTimeout(() => { try {
 				);
 
 			async function showNotification(label, buttons, icon, color) {
+				if (icon)
+					await new Promise(rs => Object.assign(
+						new Image(),
+						{
+							src: icon,
+							onload: rs,
+							onerror: () => { icon = null; rs(); },
+						},
+					));
 				let box = await gNotificationBox.appendNotification(
-					"multitabrows",
+					"script-update",
 					{
 						label,
 						priority: gNotificationBox.PRIORITY_INFO_HIGH,
