@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name           Float Toolbars in Full Screen
 // @description    Float the toolbars over the page in full screen mode, instead of making the web page jumpy when the toolbars showing / hiding.
-// @version        2026-10-05
+// @version        2026-12-09
 // @author         Merci chao
 // @homepageURL    https://github.com/Merci-chao/userChrome.js#float-toolbars-in-full-screen
 // @changelogURL   https://github.com/Merci-chao/userChrome.js#changelog-4
@@ -79,7 +79,7 @@ if (prefs.checkUpdate && (Date.now() / 1000 - prefs.checkUpdate) / 60 / 60 / 24 
 				error: `${SCRIPT_NAME} バージョン ${remote} の更新処理に失敗しました。ファイルが読み取り専用でないこと、または他のプログラムによってロックされていないことを確認してください：`,
 			},
 		};
-		l10n = Object.assign(l10n.en, l10n[Services.locale.appLocaleAsLangTag.split("-")[0]]);
+		l10n = Object.assign(l10n.en, l10n[(Services.locale.appLocale || Services.locale.appLocaleAsLangTag)?.split("-")[0]]);
 
 		if (auto > 1)
 			install();
