@@ -575,6 +575,10 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 ## Changelog
 📥 [Download the Latest Version](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/MultiTabRows@Merci.chao.uc.js) (right-click and save as)
 
+[**Version 4.15.5**](https://github.com/Merci-chao/userChrome.js/raw/36a9e73ec33e41bf1577cd1b1acb43f3fc8bfd91/MultiTabRows@Merci.chao.uc.js)
+- Updated for Firefox 164.
+- Added animation when restoring tab groups from the Tab Groups button.
+
 [**Version 4.15.4**](https://github.com/Merci-chao/userChrome.js/raw/0f082d41b3d51a0f4d46f2110a7e7a95367e1173/MultiTabRows@Merci.chao.uc.js)
 - Fixed an issue where dragging split views on the first or last visible row might cause an incorrect scroll position.
 - Updated for Firefox 163.
@@ -595,6 +599,9 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 	- `themeGradientOpacity` was not available.
 	- Missing background of the floating areas.
 
+<details>
+<summary>Old Versions</summary><p></p>
+
 [**Version 4.15**](https://github.com/Merci-chao/userChrome.js/raw/fc56af7ed06d1fcf65e3d674a99028f23bc64d1f/MultiTabRows@Merci.chao.uc.js)
 - Improvements
 	- Added support for macOS.
@@ -607,9 +614,6 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 	- `themeGradientOpacity` was not available for custom themes.
 	- Background color of the navigation toolbar was incorrect on web apps when the tab bar was at the top.
 	- Dragging unsupported items onto the top or bottom edge of the tab bar caused the tabs to scroll.
-
-<details>
-<summary>Old Versions</summary><p></p>
 
 [**Version 4.14**](https://github.com/Merci-chao/userChrome.js/raw/6ef3e1fc3e0eb55bdbd51c00336c054ce00820e9/MultiTabRows@Merci.chao.uc.js)
 - Improvements
@@ -1301,6 +1305,9 @@ There is no setting panel and you need to open *about:config* and search for the
 ## Changelog
 📥 [Download the Latest Version](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/HistorySubmenus2@Merci.chao.uc.js) (right-click and save as)
 
+[**Version 2026-12-09**](https://github.com/Merci-chao/userChrome.js/raw/fb2610f1a2c74b171100c519f56c33199a5fa544/HistorySubmenus2%40Merci.chao.uc.js)
+- Updated for Firefox 164.
+
 [**Version 2026-05-06**](https://github.com/Merci-chao/userChrome.js/raw/a6c1cf1ca95ad2535edac611efdef41a78adeaa3/HistorySubmenus2%40Merci.chao.uc.js)
 - Settings changes now take effect immediately.
 - No longer relies on `security.allow_unsafe_dangerous_privileged_evil_eval` being enabled. Please reset it to `false` if it is not needed for other scripts.
@@ -1343,6 +1350,9 @@ Open *about:config* and search for the prefix `extensions.PageTitle@Merci.chao.`
 
 ## Changelog
 📥 [Download the Latest Version](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/PageTitle@Merci.chao.uc.js) (right-click and save as)
+
+[**Version 2026-12-09**](https://github.com/Merci-chao/userChrome.js/raw/0ae6fa2733fab329129612ad7c3e1df0881624b4/PageTitle%40Merci.chao.uc.js)
+- Updated for Firefox 164.
 
 [**Version 2026-10-14**](https://github.com/Merci-chao/userChrome.js/raw/b7686f9bfbbcd3cc45d507e76203a26a9a2f5c0a/PageTitle%40Merci.chao.uc.js)
 - Update for Firefox 160.
@@ -1420,6 +1430,9 @@ Open *about:config* and search for the prefix `extensions.SemiFullScreen@Merci.c
 ## Changelog
 📥 [Download the Latest Version](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/SemiFullScreen@Merci.chao.uc.js) (right-click and save as)
 
+**Version 2026-12-09**
+- Updated for Firefox 164.
+
 **Version 2026-07-15**
 - Update for Firefox 154.
 
@@ -1460,6 +1473,9 @@ Open *about:config* and search for the prefix `FloatToolbarsInFullScreen@Merci.c
 
 ## Changelog
 📥 [Download the Latest Version](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/FloatToolbarsInFullScreen@Merci.chao.uc.js) (right-click and save as)
+
+**Version 2026-12-09**
+- Updated for Firefox 164.
 
 **Version 2026-10-05**
 - Update for Nova.
