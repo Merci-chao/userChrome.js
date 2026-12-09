@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name           Semi-Full Screen
 // @description    Full screen with keeping your task bar visible, or hide the toolbars when not maximized (picture-in-picture).
-// @version        2026-07-15
+// @version        2026-12-09
 // @author         Merci chao
 // @homepageURL    https://github.com/Merci-chao/userChrome.js#semi-full-screen--picture-in-picture-mode
 // @changelogURL   https://github.com/Merci-chao/userChrome.js#changelog-3
@@ -87,7 +87,7 @@ if (prefs.checkUpdate && (Date.now() / 1000 - prefs.checkUpdate) / 60 / 60 / 24 
 				error: `${SCRIPT_NAME} バージョン ${remote} の更新処理に失敗しました。ファイルが読み取り専用でないこと、または他のプログラムによってロックされていないことを確認してください：`,
 			},
 		};
-		l10n = Object.assign(l10n.en, l10n[Services.locale.appLocaleAsLangTag.split("-")[0]]);
+		l10n = Object.assign(l10n.en, l10n[(Services.locale.appLocale || Services.locale.appLocaleAsLangTag)?.split("-")[0]]);
 
 		if (auto > 1)
 			install();
@@ -119,8 +119,17 @@ if (prefs.checkUpdate && (Date.now() / 1000 - prefs.checkUpdate) / 60 / 60 / 24 
 			);
 
 		async function showNotification(label, buttons, icon, color) {
+			if (icon)
+				await new Promise(rs => Object.assign(
+					new Image(),
+					{
+						src: icon,
+						onload: rs,
+						onerror: () => { icon = null; rs(); },
+					},
+				));
 			let box = await gNotificationBox.appendNotification(
-				"multitabrows",
+				"script-update",
 				{
 					label,
 					priority: gNotificationBox.PRIORITY_INFO_HIGH,
