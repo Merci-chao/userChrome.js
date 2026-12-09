@@ -3,7 +3,7 @@
 // @name           Multi Tab Rows (MultiTabRows@Merci.chao.uc.js)
 // @description    Make Firefox support multiple rows of tabs.
 // @author         Merci chao
-// @version        4.15.4
+// @version        4.15.5
 // @compatibility  Firefox 115, 153, 161-163
 // @homepageURL    https://github.com/Merci-chao/userChrome.js#multi-tab-rows
 // @changelogURL   https://github.com/Merci-chao/userChrome.js#changelog
@@ -14,7 +14,7 @@
 /* global
    gBrowser, RTL_UI, Services, Cu, Cc, Ci, promiseDocumentFlushed, XPCOMUtils,
    gURLBar, gNavToolbox, gReduceMotion, FullScreen, TAB_DROP_TYPE, InspectorUtils, windowUtils,
-   gNotificationBox, gTabsPanel, AIWindow, fullScreen, mozInnerScreenX, gUIDensity, TabBarVisibility,
+   gNotificationBox, AIWindow, fullScreen, mozInnerScreenX, gUIDensity, TabBarVisibility,
 */
 
 if (document.documentElement.matches(`[windowtype="navigator:browser"]:not([popup-window], [mini-window], [chromehidden~=toolbar])`)) {
@@ -6710,8 +6710,9 @@ let GET_DRAG_TARGET;
 				${constructorString}
 				output.TabDragAndDrop = TabDragAndDrop;
 			`,
-			new Cu.Sandbox(window, {sandboxPrototype: window, sameZoneAs: window}),
 			{output},
+			window,
+			{sandboxPrototype: window, sameZoneAs: window},
 		);
 
 		let {TabDragAndDrop} = output;
@@ -6720,7 +6721,6 @@ let GET_DRAG_TARGET;
 			_updateTabStylesOnDrag: emptyFunc,
 			_resetTabsAfterDrop: emptyFunc,
 			_moveTogetherSelectedTabs: emptyFunc,
-			_animateDrop: emptyFunc,
 		});
 
 		(tabContainer.tabDragAndDrop = new TabDragAndDrop(tabContainer)).init();
@@ -6743,8 +6743,9 @@ let GET_DRAG_TARGET;
 								)
 						});
 					`,
-					new Cu.Sandbox(window, {sandboxPrototype: window, sameZoneAs: window}),
 					{tabsProto},
+					window,
+					{sandboxPrototype: window, sameZoneAs: window},
 				);
 			} catch (e) {
 				window.console.error(e);
@@ -11170,39 +11171,59 @@ if (HAS_TAB_GROUP_PREVIEW) {
 	}
 }
 
-/** gTabsPanel **/
 if (HAS_TAB_GROUP) {
-	if (gTabsPanel._initialized)
-		inject();
-	else {
-		let {init} = gTabsPanel;
-		gTabsPanel.init = function() {
-			let r = init.apply(this, arguments);
+	/* global SessionStore */
+	if (!Object.isFrozen(SessionStore)) {
+		const name = "openSavedTabGroup";
+		if (!SessionStore["_ori_" + name])
+			evalInSandbox(
+				/*js*/`
+					SessionStore._ori_${name} = SessionStore.${name};
+					SessionStore.${name} = function(id, win) {
+						let r;
+						(win?.gBrowser?.tabContainer?.animateLayout ?? (fn => fn()))(
+							async () => r = await this._ori_${name}(...arguments)
+						);
+						return r;
+					};
+				`,
+				{SessionStore},
+			);
+	/*ESR153*/
+	} else {
+		/* global gTabsPanel */
+		if (gTabsPanel._initialized)
 			inject();
-			assign(gTabsPanel, {init});
-			return r;
-		};
-	};
-
-	function inject() {
-		for (let panel of [gTabsPanel.groupsPanel, gTabsPanel.showAllGroupsPanel]) {
-			let {handleEvent} = panel;
-			panel.handleEvent = function(e) {
-				let run = () => handleEvent.apply(this, arguments);
-				if (
-					e.type == "command" &&
-					e.target?.dataset.command == "allTabsGroupView_restoreGroup"
-				)
-					animateLayout(run);
-				else
-					run();
+		else {
+			let {init} = gTabsPanel;
+			gTabsPanel.init = function() {
+				let r = init.apply(this, arguments);
+				inject();
+				assign(gTabsPanel, {init});
+				return r;
 			};
+		};
+
+		function inject() {
+			for (let panel of [gTabsPanel.groupsPanel, gTabsPanel.showAllGroupsPanel]) {
+				let {handleEvent} = panel;
+				panel.handleEvent = function(e) {
+					let run = () => handleEvent.apply(this, arguments);
+					if (
+						e.type == "command" &&
+						e.target?.dataset.command == "allTabsGroupView_restoreGroup"
+					)
+						animateLayout(run);
+					else
+						run();
+				};
+			}
 		}
+
+		$("#saved-tab-group-context-menu_openInThisWindow")
+			.addEventListener("command", () => animateLayout(async () => await rAF()), true);
 	}
 }
-
-$("#saved-tab-group-context-menu_openInThisWindow")
-	?.addEventListener("command", () => animateLayout(async () => await rAF()), true);
 
 /** XULPopupElement **/
 if ("tabsAtBottom" in prefs) {
@@ -11329,7 +11350,6 @@ if (AI_HAMBURGER_MOVED) {
 					win.dispatchEvent(new win.Event("AIWindowUpdateButtonsPosition"));
 				};
 			`,
-			new Cu.Sandbox(Services.scriptSecurityManager.getSystemPrincipal()),
 			{AIWindow},
 		);
 
@@ -11982,7 +12002,12 @@ async function animateLayout(
 
 	try {
 		deltaNodes = action?.(action);
-		if (animate && !animatingLayout.cancel && deltaNodes instanceof Promise)
+		if (
+			animate &&
+			!animatingLayout.cancel &&
+			//instanceof Promise may not work if the promise comes from another scope
+			typeof deltaNodes?.then == "function"
+		)
 			deltaNodes = await deltaNodes;
 	} finally {
 		if (animate) {
@@ -12017,7 +12042,9 @@ async function animateLayout(
 
 			if (deltaNodes.every(n => n.index > -1))
 				deltaNodes.sort((a, b) => a.index - b.index);
-		} else
+		}
+
+		if (!deltaNodes?.[0])
 			deltaNodes = newNodes.filter(n =>
 				!includeNodes?.includes(n) &&
 				!oldNodes.includes(n) &&
@@ -12634,9 +12661,16 @@ function $$(selector, scope = document) {
  * Workaround for the Firefox console bug where the source code of this file
  * cannot be displayed when using evalInSandbox.
  * @param {string} script
- * @param {Sandbox} sandbox
+ * @param {Object} context
+ * @param {Object} principal
+ * @param {Object} options
  */
-function evalInSandbox(script, sandbox, context = {}) {
+function evalInSandbox(
+	script,
+	context = {},
+	principal = Services.scriptSecurityManager.getSystemPrincipal(),
+	options = {},
+) {
 	let useSandbox = !debug;
 
 	if (!useSandbox)
@@ -12648,7 +12682,13 @@ function evalInSandbox(script, sandbox, context = {}) {
 		}
 
 	if (useSandbox)
-		Cu.evalInSandbox(script, assign(sandbox, context));
+		Cu.evalInSandbox(
+			script,
+			assign(
+				new Cu.Sandbox(principal, options),
+				context,
+			),
+		);
 	else
 		new Function(...Object.keys(context), script)(...Object.values(context));
 }
@@ -12680,7 +12720,13 @@ async function getScriptInfo({
  * @param {Object} texts
  */
 function l10n(texts) {
-	return assign(texts.en, texts[Services.locale.appLocaleAsLangTag.split("-")[0]]);
+	return assign(
+		texts.en,
+		texts[
+			(Services.locale.appLocale || Services.locale.appLocaleAsLangTag)
+				?.split("-")[0]
+		],
+	);
 }
 
 console?.timeEnd("setup");
