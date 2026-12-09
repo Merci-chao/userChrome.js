@@ -605,6 +605,10 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 ## 変更履歴
 📥 [最新版をダウンロード](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/MultiTabRows@Merci.chao.uc.js)（右クリックして保存）
 
+[**バージョン 4.15.5**](https://github.com/Merci-chao/userChrome.js/raw/36a9e73ec33e41bf1577cd1b1acb43f3fc8bfd91/MultiTabRows@Merci.chao.uc.js)
+- Firefox 164 への更新。
+- タブグループボタンからタブグループを復元する際のアニメーションを追加。
+
 [**バージョン 4.15.4**](https://github.com/Merci-chao/userChrome.js/raw/0f082d41b3d51a0f4d46f2110a7e7a95367e1173/MultiTabRows@Merci.chao.uc.js)
 - 最初または最後の表示段にある分割ビューをドラッグした際、スクロール位置が不正になる場合がある問題を修正。
 - Firefox 163 に対応。
@@ -625,6 +629,9 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 	- `themeGradientOpacity` が利用できない問題。
 	- 浮動領域の背景が欠落する問題。
 
+<details>
+<summary>旧バージョン</summary><p></p>
+
 [**バージョン 4.15**](https://github.com/Merci-chao/userChrome.js/raw/fc56af7ed06d1fcf65e3d674a99028f23bc64d1f/MultiTabRows@Merci.chao.uc.js)
 - 改善
 	- macOS に対応。
@@ -637,9 +644,6 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 	- カスタムテーマで `themeGradientOpacity` が利用できなかった。
 	- タブバーが上部にある際、ウェブアプリでナビゲーションツールバーの背景色が正しく表示されなかった。
 	- サポートされていないアイテムをタブバーの上端または下端へドラッグした際にタブがスクロールしてしまった。
-
-<details>
-<summary>旧バージョン</summary><p></p>
 
 [**バージョン 4.14**](https://github.com/Merci-chao/userChrome.js/raw/6ef3e1fc3e0eb55bdbd51c00336c054ce00820e9/MultiTabRows@Merci.chao.uc.js)
 - 改善
@@ -1335,6 +1339,9 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 ## 変更履歴
 📥 [最新版をダウンロード](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/HistorySubmenus2@Merci.chao.uc.js)（右クリックして保存）
 
+[**バージョン 2026-12-09**](https://github.com/Merci-chao/userChrome.js/raw/fb2610f1a2c74b171100c519f56c33199a5fa544/HistorySubmenus2%40Merci.chao.uc.js)
+- Firefox 164 への更新。
+
 [**バージョン 2026-05-06**](https://github.com/Merci-chao/userChrome.js/raw/a6c1cf1ca95ad2535edac611efdef41a78adeaa3/HistorySubmenus2%40Merci.chao.uc.js)
 - 設定の変更が即時に反映されるようになった。
 - `security.allow_unsafe_dangerous_privileged_evil_eval` が有効化されていることに依存しなくなった。他のスクリプトで必要ない場合は、`false` にリセットしてください。
@@ -1378,6 +1385,9 @@ about:config を開き、`extensions.PageTitle@Merci.chao.` で始まる設定�
 
 ## 変更履歴
 📥 [最新版をダウンロード](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/PageTitle@Merci.chao.uc.js)（右クリックして保存）
+
+[**バージョン 2026-12-09**](https://github.com/Merci-chao/userChrome.js/raw/0ae6fa2733fab329129612ad7c3e1df0881624b4/PageTitle%40Merci.chao.uc.js)
+- Firefox 164 への更新。
 
 [**バージョン 2026-10-14**](https://github.com/Merci-chao/userChrome.js/raw/b7686f9bfbbcd3cc45d507e76203a26a9a2f5c0a/PageTitle%40Merci.chao.uc.js)
 - Firefox 160 への更新。
@@ -1455,6 +1465,9 @@ about:config を開き、`extensions.SemiFullScreen@Merci.chao.` で始まる設
 ## 変更履歴
 📥 [最新版をダウンロード](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/SemiFullScreen@Merci.chao.uc.js)（右クリックして保存）
 
+**バージョン 2026-12-09**
+- Firefox 164 への更新。
+
 **バージョン 2026-07-15**
 - Firefox 154 への更新。
 
@@ -1495,6 +1508,9 @@ about:config を開いて `extensions.FloatToolbarsInFullScreen@Merci.chao.` で
 
 ## 変更履歴
 📥 [最新版をダウンロード](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/FloatToolbarsInFullScreen@Merci.chao.uc.js)（右クリックして保存）
+
+**バージョン 2026-12-09**
+- Firefox 164 への更新。
 
 **バージョン 2026-10-05**
 - Nova への更新。
