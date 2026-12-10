@@ -463,7 +463,7 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 | `animateTabMoveUnderLimit` | <p>🔸 **Drag Animation Limit**</p><p>When the number of visible tabs reaches this amount, disable the drag & drop animation and show the drop indicator instead. If dragging becomes sluggish with many tabs, consider lowering this value. If you prefer to always use the indicator for moving tabs, set the value below `3` to effectively force indicator mode.</p> |
 | `animationDuration` | <p>🔸 **Animation Duration**</p><p>Duration of animations in milliseconds, valid range: `0` - `1000`. Setting the value to `0` will disable all tab‑related animations.</p><p>📝 Lengthy animations could strain system performance.</p><p>📝 Animations may be disabled due to Firefox or OS settings, see [`ui.prefersReducedMotion`](#reducedMotion).</p> |
 | `dragStackPreceding` | <p>🔸 **Stack Preceding Tabs on Drag**</p><p>Stack the preceding selected tabs of the dragged one (see [`browser.tabs.dragDrop.multiselectStacking`](#multiselectStacking)). When dragging the middle tab among selected ones, the following ones of the selected tabs may move forward undesirably. Disabling this setting can avoid the issue.</p> |
-| `dragToGroupHighlight` | <p>🔸 **Drag-to-Group Highlight**</p><p>Highlights the dragged tabs when they are going to be grouped. Available when Nova is applied.</p> |
+| `dragToGroupHighlight` | <p>🔸 **Drag-to-Group Highlight**</p><p>Highlights the dragged tabs when they are going to be grouped. Not available on Firefox 115 and 153.</p> |
 | `dynamicMoveOverThreshold` | <p>🔸 **Smooth Dragging**</p><p>Make tab-dragging movement smoother in certain scenarios, e.g. dragging pinned or grouped tabs. Not available on Firefox 115, or `browser.tabs.dragDrop.createGroup.enabled` is `false`.</p> |
 | `hideDragPreview` | <p>🔸 **Hide Drag Preview**</p><p>Hide the drag preview that appears next to the cursor during dragging:</p><ul><li>`0` - never</li><li>`1` - tab groups only</li><li>`2` - tabs only</li><li>`3` - both</li></ul> |
 | `hidePinnedDropIndicator` | <p id="hidePinnedDropIndicator">🔸 **Hide Pinned Drop Indicator**</p><p>Hide the indicator that appears when dragging a tab to pin it, if there are no existing pinned tabs. Not available on Firefox 115.</p> |
@@ -517,14 +517,14 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 | `pinnedTabsFlexWidth` | <p>🔸 **Pinned Tabs Flexible Width**</p><p>Make pinned tab sizing behave like normal tabs. Enabling this feature will forcibly disable `positionPinnedTabs`.</p> |
 | `pinnedTabsFlexWidthIndicator` | <p>🔸 **Pinned Tabs Background**</p><p>Show a light background on pinned tabs when `pinnedTabsFlexWidth` is enabled.</p> |
 | `tabContentHeight` | <p>🔸 **Tab Content Height**</p><p>Height of tab content. Minimum: `16`.</p> |
-| `tabContentHeightCompact` | <p>🔸 **Tab Content Height in Auto-Compact**</p><p>Compact mode size when Nova automatic window density is enabled in Firefox 154+. The value is capped to the standard mode value.</p> |
+| `tabContentHeightCompact` | <p>🔸 **Tab Content Height in Auto-Compact**</p><p>Compact mode size when automatic window density is selected in Firefox 154+. The value is capped to the standard mode value.</p> |
 | `tabCornerRadius` | <p>🔸 **Tab Corner Radius**</p><p>The radius of the rounded corners of tabs. Set to `-1` to apply the default value.</p> |
 | `tabHorizontalMargin` | <p>🔸 **Tab Horizontal Margin**</p><p>Horizontal space around tab. Minimum: `0`.</p> |
 | `tabHorizontalPadding` | <p>🔸 **Tab Horizontal Padding**</p><p>Horizontal padding of tab. Minimum: `0`.</p> |
-| `tabHorizontalPaddingCompact` | <p>🔸 **Tab Horizontal Padding in Auto-Compact**</p><p>Compact mode size when Nova automatic window density is enabled in Firefox 154+. The value is capped to the standard mode value.</p> |
+| `tabHorizontalPaddingCompact` | <p>🔸 **Tab Horizontal Padding in Auto-Compact**</p><p>Compact mode size when automatic window density is selected in Firefox 154+. The value is capped to the standard mode value.</p> |
 | `tabMaxWidth` | <p>🔸 **Tab Maximum Width**</p><p>Maximum width of tabs, including the surrounding white space. Use `browser.tabs.tabMinWidth` for the minimum width, and the actual maximum width will never be lower than that.</p> |
 | `tabVerticalMargin` | <p>🔸 **Tab Vertical Margin**</p><p>Vertical space around tab. Minimum: `0`.</p> |
-| `tabVerticalMarginCompact` | <p>🔸 **Tab Vertical Margin in Auto-Compact**</p><p>Compact mode size when Nova automatic window density is enabled in Firefox 154+. The value is capped to the standard mode value.</p> |
+| `tabVerticalMarginCompact` | <p>🔸 **Tab Vertical Margin in Auto-Compact**</p><p>Compact mode size when automatic window density is selected in Firefox 154+. The value is capped to the standard mode value.</p> |
 
 ### Appearance
 
@@ -537,7 +537,7 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 | `scrollbarThumbColor` | <p>🔸 **Scrollbar Thumb Color**</p><p>Color of the scrollbar thumb, must be a valid CSS color, variable, or the keyword `auto`.</p> |
 | `scrollbarTrackColor` | <p>🔸 **Scrollbar Track Color**</p><p>Color of the scrollbar track, must be a valid CSS color, variable, or the keyword `auto`.</p> |
 | `showScrollShadow` | <p>🔸 **Show Scroll Shadow**</p><p>Show shadow on the top and bottom edges when the tab bar is scrollable.</p> |
-| `themeGradientOpacity` | <p>🔸 **Theme Gradient Opacity**</p><p>Opacity of the theme's gradient image, valid range: `0` - `100`. Changing this setting cannot increase the opacity if the original image contains transparency. Available when using themes that apply a gradient image in the toolbar area (e.g. Nova themes for Firefox 155+).</p> |
+| `themeGradientOpacity` | <p>🔸 **Theme Gradient Opacity**</p><p>Opacity of the theme's gradient image, valid range: `0` - `100`. Changing this setting cannot increase the opacity if the original image contains transparency. Available when using themes that apply a gradient image in the toolbar area (e.g. Firefox themes for Firefox 155+).</p> |
 | `themeImageSize` | <p>🔸 **Theme Image Size**</p><p>When using themes with background images, size the image according to:</p><ul><li>`-1` - the original size of the image</li><li>`0` - the maximum number of rows allowed</li><li>`1` - the maximum number of rows allowed within the current window width</li><li>`2` - the current number of rows</li></ul><p>The best choice depends on your preference and the design of the theme. No difference when the image height is large enough to support the number of rows.</p> |
 | `toolbarColorOpacity` | <p>🔸 **Toolbar Color Opacity**</p><p>Opacity of the background color of toolbars, and the dividing line between the navigation toolbar and the tab bar, valid range: `0` - `100`. Changing this setting cannot increase opacity if the original color contains transparency.</p> |
 | `urlBarColorOpacity` | <p>🔸 **Address Bar Color Opacity**</p><p>Opacity of the background color of the address bar and the search bar, valid range: `0` - `100`. Changing this setting cannot increase opacity if the original color includes transparency.</p> |
@@ -557,8 +557,7 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 
 | Name (w/o prefix) | Description |
 | ------------- | ------------- |
-| `browser.compactmode.auto.threshold` | <p>🔸 **Auto Compact Threshold**</p><p>Switch to compact mode if the ratio of the tab height in compact mode to the window content height exceeds this value. Effective only when Nova automatic window density is enabled in Firefox 154+.</p><p>📝 Other factors besides height can also trigger the switch.</p> |
-| `browser.nova.enabled` | <p>🔸 **Nova Design**</p><p>Apply the Nova design. Available on Firefox 152+.</p> |
+| `browser.compactmode.auto.threshold` | <p>🔸 **Auto Compact Threshold**</p><p>Switch to compact mode if the ratio of the tab height in compact mode to the window content height exceeds this value. Effective only when automatic window density is selected in Firefox 154+.</p><p>📝 Other factors besides height can also trigger the switch.</p> |
 | `browser.tabs.dragDrop.createGroup.delayMS` | <p>🔸 **Drag to Create Tab Group Delay**</p><p>Time to wait (in milliseconds) before starting to group tabs during dragging. Not available on Firefox 115.</p> |
 | `browser.tabs.dragDrop.createGroup.enabled` | <p>🔸 **Drag to Create Tab Group**</p><p>Drag tabs together to create tab groups. Not available on Firefox 115.</p> |
 | `browser.tabs.dragDrop.dragToPin.enabled` | <p>🔸 **Drag to Pin Tabs**</p><p>Enable tab pinning/unpinning via drag & drop in the same window, e.g. whether dropping tabs onto the pinned tabs will pin them. Create a new boolean preference with this name to toggle.</p> |
