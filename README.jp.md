@@ -493,7 +493,7 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 | `animateTabMoveUnderLimit` | <p>🔸 **タブ数上限でドラッグアニメ停止**</p><p>表示されているタブ数がこの値に達すると、ドラッグ＆ドロップのアニメーションを無効化し、代わりにドロップインジケーターを表示する。多くのタブでドラッグ操作が重くなる場合は、この値を下げることを検討。もし常にインジケーターを使ってタブを移動したいのであれば、値を `3` 未満に設定することでインジケーターモードを強制的に有効化できる。</p> |
 | `animationDuration` | <p>🔸 **アニメーション時間**</p><p>アニメーションの時間（ミリ秒）、値は `0`～`1000`。`0` に設定すると、タブに関連するすべてのアニメーションが無効になる。</p><p>📝 長すぎるとパフォーマンスに影響する可能性がある。</p><p>📝 Firefox または OS の設定により、アニメーションが無効化されている可能性がある。[`ui.prefersReducedMotion`](#reducedMotion) を参照。</p> |
 | `dragStackPreceding` | <p>🔸 **ドラッグ時に前タブもスタック**</p><p>ドラッグしたタブの前の選択したタブをスタックする（[`browser.tabs.dragDrop.multiselectStacking`](#multiselectStacking) を参照）。選択したタブの中央をドラッグすると、後続のタブが意図せず前に移動してしまう問題が発生するため、この設定を無効にすることで回避可能。</p> |
-| `dragToGroupHighlight` | <p>🔸 **ドラッグ中グループ化強調**</p><p>グループ化される際にドラッグ中のタブを強調表示。Nova が適用されている場合に利用可能。</p> |
+| `dragToGroupHighlight` | <p>🔸 **ドラッグ中グループ化強調**</p><p>グループ化される際にドラッグ中のタブを強調表示。Firefox 115 と 153 では非対応。</p> |
 | `dynamicMoveOverThreshold` | <p>🔸 **ドラッグ動作を滑らかに**</p><p>ピン留めやグループ化されたタブのドラッグ時の移動を滑らかにする。Firefox 115 または `browser.tabs.dragDrop.createGroup.enabled` が無効な場合は非対応。</p> |
 | `hideDragPreview` | <p>🔸 **ドラッグプレビューを非表示**</p><p>ドラッグ中にカーソルの傍に表示されるドラッグプレビューを非表示：</p><ul><li>`0`－常に表示</li><li>`1`－グループのみ</li><li>`2`－タブのみ</li><li>`3`－両方</li></ul> |
 | `hidePinnedDropIndicator` | <p id="hidePinnedDropIndicator">🔸 **ピン留めインジケーター非表示**</p><p>ピン留めされたタブが存在しない場合に、タブをドラッグしてピン留めに変換する際に表示されるインジケーターを非表示。Firefox 115 では非対応。</p> |
@@ -548,13 +548,13 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 | `pinnedTabsFlexWidthIndicator` | <p>🔸 **ピン留めタブ背景**</p><p>`pinnedTabsFlexWidth` が有効の場合、ピン留めされたタブ上に淡い背景を表示。</p> |
 | `tabCornerRadius` | <p>🔸 **タブ角丸半径**</p><p>`-1` に設定すると既定値が適用される。</p> |
 | `tabContentHeight` | <p>🔸 **タブ内容部分の高さ**</p><p>最小値：`16`。</p> |
-| `tabContentHeightCompact` | <p>🔸 **自動コンパクトでの高さ**</p><p>Firefox 154 以降で Nova の自動ウィンドウ密度機能を有効化した際のコンパクトモードのサイズ。値は通常モードの値に制限される。</p> |
+| `tabContentHeightCompact` | <p>🔸 **自動コンパクトでの高さ**</p><p>Firefox 154 以降で自動ウィンドウ密度を選択した際のコンパクトモードのサイズ。値は通常モードの値に制限される。</p> |
 | `tabHorizontalMargin` | <p>🔸 **タブ外側の水平余白**</p><p>最小値：`0`。</p> |
 | `tabHorizontalPadding` | <p>🔸 **タブ内側の水平余白**</p><p>最小値：`0`。</p> |
-| `tabHorizontalPaddingCompact` | <p>🔸 **自動コンパクトでの水平余白**</p><p>Firefox 154 以降で Nova の自動ウィンドウ密度機能を有効化した際のコンパクトモードのサイズ。値は通常モードの値に制限される。</p> |
+| `tabHorizontalPaddingCompact` | <p>🔸 **自動コンパクトでの水平余白**</p><p>Firefox 154 以降で自動ウィンドウ密度を選択した際のコンパクトモードのサイズ。値は通常モードの値に制限される。</p> |
 | `tabMaxWidth` | <p>🔸 **タブ最大幅**</p><p>タブの最大幅（周囲の余白を含む）。最小幅には `browser.tabs.tabMinWidth` を使用し、実際の最大幅は必ずこの値より小さくなることはない。</p> |
 | `tabVerticalMargin` | <p>🔸 **タブ外側の垂直余白**</p><p>最小値：`0`。</p> |
-| `tabVerticalMarginCompact` | <p>🔸 **自動コンパクトでの垂直余白**</p><p>Firefox 154 以降で Nova の自動ウィンドウ密度機能を有効化した際のコンパクトモードのサイズ。値は通常モードの値に制限される。</p> |
+| `tabVerticalMarginCompact` | <p>🔸 **自動コンパクトでの垂直余白**</p><p>Firefox 154 以降で自動ウィンドウ密度を選択した際のコンパクトモードのサイズ。値は通常モードの値に制限される。</p> |
 
 ### 外観
 
@@ -567,7 +567,7 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 | `scrollbarThumbColor` | <p>🔸 **スクロールバーつまみ色**</p><p>スクロールバーのつまみ部分の色。CSS カラー、変数、`auto` キーワードのいずれか。</p> |
 | `scrollbarTrackColor` | <p>🔸 **スクロールバー軌道色**</p><p>スクロールバーの軌道部分の色。CSS カラー、変数、`auto` キーワードのいずれか。</p> |
 | `showScrollShadow` | <p>🔸 **スクロール端のシャドウ表示**</p><p>タブバーがスクロール可能な場合、上下の端にシャドウを表示。</p> |
-| `themeGradientOpacity` | <p>🔸 **テーマグラデーションの不透明度**</p><p>テーマのグラデーション画像の不透明度。値は `0`〜`100`。元の画像に透明度が含まれている場合、この設定を変更しても不透明度を高めることはできない。ツールバー領域にグラデーション画像を適用するテーマを使用している場合にのみ利用可能（例：Firefox 155+ 用 Nova テーマ）。</p> |
+| `themeGradientOpacity` | <p>🔸 **テーマグラデーションの不透明度**</p><p>テーマのグラデーション画像の不透明度。値は `0`〜`100`。元の画像に透明度が含まれている場合、この設定を変更しても不透明度を高めることはできない。ツールバー領域にグラデーション画像を適用するテーマを使用している場合にのみ利用可能（例：Firefox 155+ 用 Firefox のテーマ）。</p> |
 | `themeImageSize` | <p>🔸 **テーマ背景画像サイズ**</p><p>背景画像付きのテーマを使用する場合、その画像のサイズは以下に基づいて決定される：</p><ul><li>`-1`－画像の元のサイズ</li><li>`0`－許可されている最大段数</li><li>`1`－現在のウィンドウ幅で許可されている最大段数</li><li>`2`－現在の段数</li></ul><p>最適な選択は好みとテーマのデザインに依存。画像の高さが段数を収容できるほど十分に大きい場合は、違いはない。</p> |
 | `toolbarColorOpacity` | <p>🔸 **ツールバー背景色の不透明度**</p><p>ツールバーの背景色と、ナビゲーションツールバーとタブバーの間にある区切り線の不透明度。値は `0`〜`100`。元の色に透明度が含まれている場合、この設定を変更しても不透明度を高めることはできない。</p> |
 | `urlBarColorOpacity` | <p>🔸 **アドレスバー背景色の不透明度**</p><p>アドレスバーと検索バーの背景色の不透明度。値は `0`〜`100`。元の色に透明度が含まれている場合、この設定を変更しても不透明度を高めることはできない。</p> |
@@ -587,8 +587,7 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 
 | 項目（接頭辞なし） | 説明 |
 | ------------- | ------------- |
-| `browser.compactmode.auto.threshold` | <p>🔸 **自動コンパクト閾値**</p><p>コンパクトモードでのタブの高さをウィンドウコンテンツの高さで割った比率がこの値を超える場合、コンパクトモードに切り替わる。Firefox 154 以降で Nova の自動ウィンドウ密度機能が有効なときのみ作用。</p><p>📝 高さ以外の要因でも切り替えが発生する。</p> |
-| `browser.nova.enabled` | <p>🔸 **Nova デザイン**</p><p>Nova デザインを適用。Firefox 152 以降で利用可能。</p> |
+| `browser.compactmode.auto.threshold` | <p>🔸 **自動コンパクト閾値**</p><p>コンパクトモードでのタブの高さをウィンドウコンテンツの高さで割った比率がこの値を超える場合、コンパクトモードに切り替わる。Firefox 154 以降で自動ウィンドウ密度を選択した際のみ作用。</p><p>📝 高さ以外の要因でも切り替えが発生する。</p> |
 | `browser.tabs.dragDrop.createGroup.delayMS` | <p>🔸 **ドラッグでグループ化遅延**</p><p>ドラッグしてグループ化を開始するま遅延時間（ミリ秒）。Firefox 115 では非対応。</p> |
 | `browser.tabs.dragDrop.createGroup.enabled` | <p>🔸 **ドラッグでグループ化**</p><p>タブを他のタブにドロップした際にグループ化。Firefox 115 では非対応。</p> |
 | `browser.tabs.dragDrop.dragToPin.enabled` | <p>🔸 **ドラッグでピン留め操作**</p><p>同じウィンドウにドラッグ＆ドロップによるピン留め・外すの動作を有効化。例：タブをピン留めされたタブにドロップするとピン留めされる。この名前で新しい真偽設定を作成し切り替える。</p> |
