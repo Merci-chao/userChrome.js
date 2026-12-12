@@ -1275,7 +1275,7 @@ If the script does not run as expected, please check the following points:
    - Take a screen recording (recommended) or screenshot of the problem in the new clean profile, and provide the steps of reproduction [here](https://github.com/Merci-chao/userChrome.js/discussions/new?category=q-a).
 
 ## Won't Fixed Compatibility Issues
-- Other tab related scripts, styles, and legacy extensions (e.g. [*Tab Mix Plus*](https://onemen.github.io/tabmixplus-docs))
+- Other tab related scripts, styles, and legacy extensions (e.g. *Tab Mix Plus*)
 - Firefox Nightly
 - Previous versions of Firefox (excluding ESR versions)
 - Other Firefox-based derivative browsers
