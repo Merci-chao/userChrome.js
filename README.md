@@ -35,7 +35,7 @@ Check out the [introduction page](https://merci-chao.github.io/userChrome.js/mul
 
 - **Potential Conflicts**
   
-  Since this script contains many sensitive layout calculations designed for native Firefox, any tab-related legacy extensions (e.g. [*Tab Mix Plus*](https://onemen.github.io/tabmixplus-docs)), user scripts (`*.uc.js`) or customized styles (`userChrome.css`) can cause weird glitches and bugs.
+  Since this script contains many sensitive layout calculations designed for native Firefox, any tab-related legacy extensions (e.g. *Tab Mix Plus*), user scripts (`*.uc.js`) or customized styles (`userChrome.css`) can cause weird glitches and bugs.
   
   ⚠️ Please follow the installation steps below carefully.
 
