@@ -35,7 +35,7 @@ Firefox に多段タブ表示をサポートさせる。
 
 - **競合の可能性**
   
-  Firefox に最適化されたレイアウト計算を多く含むため、タブ関連の旧式拡張（例：[Tab Mix Plus](https://onemen.github.io/tabmixplus-docs)）、スクリプト（`*.uc.js`）、カスタマイズスタイル（`userChrome.css`）との競合によって、不具合が発生する可能性がある。
+  Firefox に最適化されたレイアウト計算を多く含むため、タブ関連の旧式拡張（例：Tab Mix Plus）、スクリプト（`*.uc.js`）、カスタマイズスタイル（`userChrome.css`）との競合によって、不具合が発生する可能性がある。
   <p>⚠️ 以下のインストール手順をよく読んで、慎重に進めてください。</p>
 
 - **自己責任での利用**
@@ -1308,7 +1308,7 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
    - 新しいプロファイルで問題のスクリーン録画（推奨）またはスクリーンショットを取り、再現手順を[こちら](https://github.com/Merci-chao/userChrome.js/discussions/new?category=q-a)に提供（日本語で OK）。
 
 ## 対応しない互換性問題
-- 他のタブ関連スクリプト、スタイル、旧式拡張（例：[Tab Mix Plus](https://onemen.github.io/tabmixplus-docs)）
+- 他のタブ関連スクリプト、スタイル、旧式拡張（例：Tab Mix Plus）
 - Firefox Nightly
 - Firefox の過去バージョン（ESR 版を除く）
 - Firefox をベースとしたその他の派生ブラウザー
