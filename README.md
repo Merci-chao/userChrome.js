@@ -31,7 +31,7 @@ Check out the [introduction page](https://merci-chao.github.io/userChrome.js/mul
 **🚨 Please read the following notes carefully before using this script:**
 - **Incompatibility**
   
-  This script is developed for Windows 7 through 11 and has been tested on macOS 27 and Ubuntu 26 (Linux). Other Firefox-based browsers are not supported. Due to the rapid changes in the Nightly channel, those builds are also not supported.
+  This script is developed for Windows 7 through 11 and has been tested on macOS 27 and Ubuntu 26 (Linux). Other Firefox-based browsers and the rapidly changing Nightly channel are not supported.
 
 - **Potential Conflicts**
   
