@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name           History Submenus II
 // @description    Add sub-menus to History Menu for previous days' history.
-// @version        2026-12-09
+// @version        2026-12-30
 // @author         Merci chao
 // @homepageURL    https://github.com/Merci-chao/userChrome.js#history-submenus-ii
 // @changelogURL   https://github.com/Merci-chao/userChrome.js#changelog-1
@@ -220,8 +220,7 @@ setTimeout(() => { try {
 
 	/* define utilities */
 	let HistorySubmenus2 = {
-		placesBundle: Services.strings.createBundle("chrome://places/locale/places.properties"),
-		locale: Services.locale.appLocaleAsLangTag,
+		locale: Services.locale.appLocale || Services.locale.appLocaleAsLangTag,
 		prefs,
 
 		formatToken: {
@@ -242,7 +241,7 @@ setTimeout(() => { try {
 		},
 
 		formatDate(day, string) {
-			let {placesBundle, locale, formatToken: f} = this;
+			let {locale, formatToken: f} = this;
 			let DTF = Intl.DateTimeFormat;
 
 			let year = day.getFullYear();
@@ -255,12 +254,9 @@ setTimeout(() => { try {
 			let weekDayN = new DTF(locale, {weekday: "narrow"}).format(day);
 			let weekDayL = new DTF(locale, {weekday: "long"}).format(day);
 			let weekDayDeprecated = new DTF(locale, {weekday: "short"}).format(day);
-
-			let age = parseInt((this.getStartOfDate(new Date()) - this.getStartOfDate(day)) / 1000 / 60 / 60 / 24);
-			if (age < 2)
-				age = placesBundle.GetStringFromName("finduri-AgeInDays-is-" + age);
-			else
-				age = placesBundle.formatStringFromName("finduri-AgeInDays-is", [age], 1);
+			let ageDays = parseInt((this.getStartOfDate(new Date()) - this.getStartOfDate(day)) / 1000 / 60 / 60 / 24);
+			let age = new Intl.RelativeTimeFormat(locale, {numeric: "auto"}).format(-ageDays, "day")
+				.replace(/^\p{L}/u, c => c.toLocaleUpperCase(locale));
 
 			return string
 				.replace(new RegExp(f.year, "g"), year % 100)
@@ -628,13 +624,9 @@ setTimeout(() => { try {
 					fill: currentColor;
 				}
 
-				.HSM2-submenu .toolbarbutton-text {
-					padding-inline-start: 8px;
-				}
-
 				.endHistorySubmenusSeparator:last-child,
 				menuseparator:not([hidden]) + .endHistorySubmenusSeparator {
-					visibility: collapse;
+					display: none;
 				}
 			`;
 		},
