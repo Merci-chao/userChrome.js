@@ -1304,6 +1304,9 @@ There is no setting panel and you need to open *about:config* and search for the
 ## Changelog
 📥 [Download the Latest Version](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/HistorySubmenus2@Merci.chao.uc.js) (right-click and save as)
 
+[**Version 2026-12-30**](https://github.com/Merci-chao/userChrome.js/raw/f4f30c448f01eea1d666082debbc30a43626aaa5/HistorySubmenus2%40Merci.chao.uc.js)
+- Fixed issue [#20](https://github.com/Merci-chao/userChrome.js/issues/20).
+
 [**Version 2026-12-09**](https://github.com/Merci-chao/userChrome.js/raw/fb2610f1a2c74b171100c519f56c33199a5fa544/HistorySubmenus2%40Merci.chao.uc.js)
 - Updated for Firefox 164.
 
