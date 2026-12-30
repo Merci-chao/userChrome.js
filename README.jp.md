@@ -1338,6 +1338,9 @@ user_pref("userChromeJS.multiTabRows@Merci.chao.maxTabRows", 5);
 ## 変更履歴
 📥 [最新版をダウンロード](https://github.com/Merci-chao/userChrome.js/raw/refs/heads/main/HistorySubmenus2@Merci.chao.uc.js)（右クリックして保存）
 
+[**バージョン 2026-12-30**](https://github.com/Merci-chao/userChrome.js/raw/f4f30c448f01eea1d666082debbc30a43626aaa5/HistorySubmenus2%40Merci.chao.uc.js)
+- イシュー [#20](https://github.com/Merci-chao/userChrome.js/issues/20) を修正。
+
 [**バージョン 2026-12-09**](https://github.com/Merci-chao/userChrome.js/raw/fb2610f1a2c74b171100c519f56c33199a5fa544/HistorySubmenus2%40Merci.chao.uc.js)
 - Firefox 164 への更新。
 
